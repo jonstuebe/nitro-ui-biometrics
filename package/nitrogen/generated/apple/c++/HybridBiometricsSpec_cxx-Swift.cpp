@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/HybridBiometricsSpec_cxx-Swift.hpp>
-#include <Biometrics/private/Biometrics-Swift-Cxx-Umbrella.hpp>
-#include <Biometrics/private/HybridBiometricsSpecSwift.hpp>
+#include <NitroBiometrics/private/HybridBiometricsSpec_cxx-Swift.hpp>
+#include <NitroBiometrics/private/NitroBiometrics-Swift-Cxx-Umbrella.hpp>
+#include <NitroBiometrics/private/HybridBiometricsSpecSwift.hpp>
 
 namespace margelo::nitro {
 
-  ::Biometrics::HybridBiometricsSpec_cxx JSIConverter<::Biometrics::HybridBiometricsSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::app::biometrics::HybridBiometricsSpecSwift>>::fromJSI(runtime, value);
-    return ::Biometrics::HybridBiometricsSpec_cxx::fromUnsafe(margelo::nitro::app::biometrics::swift_bridge::get_std__shared_ptr_margelo__nitro__app__biometrics__HybridBiometricsSpec_(hybridSpec));
+  ::NitroBiometrics::HybridBiometricsSpec_cxx JSIConverter<::NitroBiometrics::HybridBiometricsSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::nitroui::biometrics::HybridBiometricsSpecSwift>>::fromJSI(runtime, value);
+    return ::NitroBiometrics::HybridBiometricsSpec_cxx::fromUnsafe(margelo::nitro::nitroui::biometrics::swift_bridge::get_std__shared_ptr_margelo__nitro__nitroui__biometrics__HybridBiometricsSpec_(hybridSpec));
   }
 
-  jsi::Value JSIConverter<::Biometrics::HybridBiometricsSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::Biometrics::HybridBiometricsSpec_cxx& value) {
-    auto hybridSpec = ::Biometrics::HybridBiometricsSpec_cxx::getCxxPart(value);
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::biometrics::HybridBiometricsSpecSwift>>::toJSI(runtime, hybridSpec);
+  jsi::Value JSIConverter<::NitroBiometrics::HybridBiometricsSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroBiometrics::HybridBiometricsSpec_cxx& value) {
+    auto hybridSpec = ::NitroBiometrics::HybridBiometricsSpec_cxx::getCxxPart(value);
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::biometrics::HybridBiometricsSpecSwift>>::toJSI(runtime, hybridSpec);
   }
 
-  bool JSIConverter<::Biometrics::HybridBiometricsSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::biometrics::HybridBiometricsSpecSwift>>::canConvert(runtime, value);
+  bool JSIConverter<::NitroBiometrics::HybridBiometricsSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::biometrics::HybridBiometricsSpecSwift>>::canConvert(runtime, value);
   }
 
 } // namespace margelo::nitro

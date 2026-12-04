@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/BiometricsSecurityLevel-Swift.hpp>
-#include <Biometrics/private/Biometrics-Swift-Cxx-Umbrella.hpp>
+#include <NitroBiometrics/private/BiometricsSecurityLevel-Swift.hpp>
+#include <NitroBiometrics/private/NitroBiometrics-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,17 +14,17 @@
 
 namespace margelo::nitro {
 
-  ::Biometrics::BiometricsSecurityLevel JSIConverter<::Biometrics::BiometricsSecurityLevel>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroBiometrics::BiometricsSecurityLevel JSIConverter<::NitroBiometrics::BiometricsSecurityLevel>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("weak"): return ::Biometrics::BiometricsSecurityLevel::fromRawValue(0);
-      case hashString("strong"): return ::Biometrics::BiometricsSecurityLevel::fromRawValue(1);
+      case hashString("weak"): return ::NitroBiometrics::BiometricsSecurityLevel::fromRawValue(0);
+      case hashString("strong"): return ::NitroBiometrics::BiometricsSecurityLevel::fromRawValue(1);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum BiometricsSecurityLevel - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Biometrics::BiometricsSecurityLevel>::toJSI(jsi::Runtime& runtime, const ::Biometrics::BiometricsSecurityLevel& value) {
+  jsi::Value JSIConverter<::NitroBiometrics::BiometricsSecurityLevel>::toJSI(jsi::Runtime& runtime, const ::NitroBiometrics::BiometricsSecurityLevel& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"weak">(runtime);
       case 1: return createJSIString<"strong">(runtime);
@@ -33,7 +33,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Biometrics::BiometricsSecurityLevel>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroBiometrics::BiometricsSecurityLevel>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

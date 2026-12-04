@@ -12,7 +12,7 @@ let hybridClass
 module.exports = {
   get Biometrics() {
     if (hybridClass === undefined) {
-      hybridClass = NitroModules.getHybridClass('app.biometrics.Biometrics')
+      hybridClass = NitroModules.getHybridClass('nitroui.biometrics.Biometrics')
     }
     return hybridClass
   },

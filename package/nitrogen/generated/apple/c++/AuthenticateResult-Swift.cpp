@@ -5,30 +5,30 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/AuthenticateResult-Swift.hpp>
-#include <Biometrics/private/Biometrics-Swift-Cxx-Umbrella.hpp>
+#include <NitroBiometrics/private/AuthenticateResult-Swift.hpp>
+#include <NitroBiometrics/private/NitroBiometrics-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Biometrics::AuthenticateResult JSIConverter<::Biometrics::AuthenticateResult>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroBiometrics::AuthenticateResult JSIConverter<::NitroBiometrics::AuthenticateResult>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Biometrics::AuthenticateResult::init_cxx(JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "success"))), JSIConverter<swift::Optional<::Biometrics::AuthenticationError>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "error"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))));
+    return ::NitroBiometrics::AuthenticateResult::init_cxx(JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "success"))), JSIConverter<swift::Optional<::NitroBiometrics::AuthenticationError>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "error"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))));
   }
 
-  jsi::Value JSIConverter<::Biometrics::AuthenticateResult>::toJSI(jsi::Runtime& runtime, const ::Biometrics::AuthenticateResult& value) {
+  jsi::Value JSIConverter<::NitroBiometrics::AuthenticateResult>::toJSI(jsi::Runtime& runtime, const ::NitroBiometrics::AuthenticateResult& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "success"), JSIConverter<bool>::toJSI(runtime, value.getSuccess_cxx()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "error"), JSIConverter<swift::Optional<::Biometrics::AuthenticationError>>::toJSI(runtime, value.getError_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "error"), JSIConverter<swift::Optional<::NitroBiometrics::AuthenticationError>>::toJSI(runtime, value.getError_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "message"), JSIConverter<swift::Optional<swift::String>>::toJSI(runtime, value.getMessage_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Biometrics::AuthenticateResult>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroBiometrics::AuthenticateResult>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "success"))) && JSIConverter<swift::Optional<::Biometrics::AuthenticationError>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "error"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message")));
+    return JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "success"))) && JSIConverter<swift::Optional<::NitroBiometrics::AuthenticationError>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "error"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message")));
   }
 
 } // namespace margelo::nitro

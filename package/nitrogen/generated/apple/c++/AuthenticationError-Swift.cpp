@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/AuthenticationError-Swift.hpp>
-#include <Biometrics/private/Biometrics-Swift-Cxx-Umbrella.hpp>
+#include <NitroBiometrics/private/AuthenticationError-Swift.hpp>
+#include <NitroBiometrics/private/NitroBiometrics-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,29 +14,29 @@
 
 namespace margelo::nitro {
 
-  ::Biometrics::AuthenticationError JSIConverter<::Biometrics::AuthenticationError>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroBiometrics::AuthenticationError JSIConverter<::NitroBiometrics::AuthenticationError>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("userCancel"): return ::Biometrics::AuthenticationError::fromRawValue(0);
-      case hashString("systemCancel"): return ::Biometrics::AuthenticationError::fromRawValue(1);
-      case hashString("appCancel"): return ::Biometrics::AuthenticationError::fromRawValue(2);
-      case hashString("userFallback"): return ::Biometrics::AuthenticationError::fromRawValue(3);
-      case hashString("notEnrolled"): return ::Biometrics::AuthenticationError::fromRawValue(4);
-      case hashString("notAvailable"): return ::Biometrics::AuthenticationError::fromRawValue(5);
-      case hashString("lockout"): return ::Biometrics::AuthenticationError::fromRawValue(6);
-      case hashString("passcodeNotSet"): return ::Biometrics::AuthenticationError::fromRawValue(7);
-      case hashString("authenticationFailed"): return ::Biometrics::AuthenticationError::fromRawValue(8);
-      case hashString("timeout"): return ::Biometrics::AuthenticationError::fromRawValue(9);
-      case hashString("unableToProcess"): return ::Biometrics::AuthenticationError::fromRawValue(10);
-      case hashString("noSpace"): return ::Biometrics::AuthenticationError::fromRawValue(11);
-      case hashString("invalidContext"): return ::Biometrics::AuthenticationError::fromRawValue(12);
-      case hashString("unknown"): return ::Biometrics::AuthenticationError::fromRawValue(13);
+      case hashString("userCancel"): return ::NitroBiometrics::AuthenticationError::fromRawValue(0);
+      case hashString("systemCancel"): return ::NitroBiometrics::AuthenticationError::fromRawValue(1);
+      case hashString("appCancel"): return ::NitroBiometrics::AuthenticationError::fromRawValue(2);
+      case hashString("userFallback"): return ::NitroBiometrics::AuthenticationError::fromRawValue(3);
+      case hashString("notEnrolled"): return ::NitroBiometrics::AuthenticationError::fromRawValue(4);
+      case hashString("notAvailable"): return ::NitroBiometrics::AuthenticationError::fromRawValue(5);
+      case hashString("lockout"): return ::NitroBiometrics::AuthenticationError::fromRawValue(6);
+      case hashString("passcodeNotSet"): return ::NitroBiometrics::AuthenticationError::fromRawValue(7);
+      case hashString("authenticationFailed"): return ::NitroBiometrics::AuthenticationError::fromRawValue(8);
+      case hashString("timeout"): return ::NitroBiometrics::AuthenticationError::fromRawValue(9);
+      case hashString("unableToProcess"): return ::NitroBiometrics::AuthenticationError::fromRawValue(10);
+      case hashString("noSpace"): return ::NitroBiometrics::AuthenticationError::fromRawValue(11);
+      case hashString("invalidContext"): return ::NitroBiometrics::AuthenticationError::fromRawValue(12);
+      case hashString("unknown"): return ::NitroBiometrics::AuthenticationError::fromRawValue(13);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum AuthenticationError - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Biometrics::AuthenticationError>::toJSI(jsi::Runtime& runtime, const ::Biometrics::AuthenticationError& value) {
+  jsi::Value JSIConverter<::NitroBiometrics::AuthenticationError>::toJSI(jsi::Runtime& runtime, const ::NitroBiometrics::AuthenticationError& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"userCancel">(runtime);
       case 1: return createJSIString<"systemCancel">(runtime);
@@ -57,7 +57,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Biometrics::AuthenticationError>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroBiometrics::AuthenticationError>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

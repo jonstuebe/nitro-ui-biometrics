@@ -5,33 +5,33 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/AuthenticateOptions-Swift.hpp>
-#include <Biometrics/private/Biometrics-Swift-Cxx-Umbrella.hpp>
+#include <NitroBiometrics/private/AuthenticateOptions-Swift.hpp>
+#include <NitroBiometrics/private/NitroBiometrics-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Biometrics::AuthenticateOptions JSIConverter<::Biometrics::AuthenticateOptions>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroBiometrics::AuthenticateOptions JSIConverter<::NitroBiometrics::AuthenticateOptions>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Biometrics::AuthenticateOptions::init_cxx(JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"))), JSIConverter<swift::Optional<bool>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"))), JSIConverter<swift::Optional<::Biometrics::BiometricsSecurityLevel>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"))), JSIConverter<swift::Optional<bool>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation"))));
+    return ::NitroBiometrics::AuthenticateOptions::init_cxx(JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"))), JSIConverter<swift::Optional<bool>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"))), JSIConverter<swift::Optional<::NitroBiometrics::BiometricsSecurityLevel>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"))), JSIConverter<swift::Optional<bool>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation"))));
   }
 
-  jsi::Value JSIConverter<::Biometrics::AuthenticateOptions>::toJSI(jsi::Runtime& runtime, const ::Biometrics::AuthenticateOptions& value) {
+  jsi::Value JSIConverter<::NitroBiometrics::AuthenticateOptions>::toJSI(jsi::Runtime& runtime, const ::NitroBiometrics::AuthenticateOptions& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"), JSIConverter<swift::Optional<swift::String>>::toJSI(runtime, value.getPromptMessage_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"), JSIConverter<swift::Optional<swift::String>>::toJSI(runtime, value.getCancelLabel_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"), JSIConverter<swift::Optional<bool>>::toJSI(runtime, value.getDisableDeviceFallback_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"), JSIConverter<swift::Optional<swift::String>>::toJSI(runtime, value.getFallbackLabel_cxx()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"), JSIConverter<swift::Optional<::Biometrics::BiometricsSecurityLevel>>::toJSI(runtime, value.getBiometricsSecurityLevel_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"), JSIConverter<swift::Optional<::NitroBiometrics::BiometricsSecurityLevel>>::toJSI(runtime, value.getBiometricsSecurityLevel_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation"), JSIConverter<swift::Optional<bool>>::toJSI(runtime, value.getRequireConfirmation_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Biometrics::AuthenticateOptions>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroBiometrics::AuthenticateOptions>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"))) && JSIConverter<swift::Optional<bool>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"))) && JSIConverter<swift::Optional<::Biometrics::BiometricsSecurityLevel>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"))) && JSIConverter<swift::Optional<bool>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation")));
+    return JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"))) && JSIConverter<swift::Optional<bool>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"))) && JSIConverter<swift::Optional<::NitroBiometrics::BiometricsSecurityLevel>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"))) && JSIConverter<swift::Optional<bool>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation")));
   }
 
 } // namespace margelo::nitro

@@ -1,18 +1,19 @@
 {
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "app",
+    "nitroui",
     "biometrics"
   ],
   "apple": {
-    "moduleName": "Biometrics"
+    "moduleName": "NitroBiometrics"
   },
   "android": {
     "namespace": [
-      "app",
+      "nitroui",
       "biometrics"
     ],
-    "cxxLibName": "Biometrics"
+    "cxxLibName": "NitroBiometrics"
   },
   "ignorePaths": [
     "**/node_modules",

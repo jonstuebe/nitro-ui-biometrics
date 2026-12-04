@@ -44,7 +44,7 @@ final class HybridBiometrics: HybridBiometricsSpec {
   }
 
   func authenticate(options: AuthenticateOptions) throws -> any Promise<AuthenticateResult> {
-    let promise = Promise___Biometrics__AuthenticateResult.pending()
+    let promise = Promise___NitroBiometrics__AuthenticateResult.pending()
     // One prompt at a time, as on Android.
     guard pending == nil else {
       promise.resolve(result: Self.failure(.appcancel, "Another authentication prompt is already open."))

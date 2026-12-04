@@ -5,21 +5,21 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/JHybridBiometricsSpec.hpp>
+#include <NitroBiometrics/private/JHybridBiometricsSpec.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Biometrics/private/JAuthenticationType.hpp>
+#include <NitroBiometrics/private/JAuthenticationType.hpp>
 #include <NitroModules/JNIConverter+Array.hpp>
 #include <NitroModules/JSIConverter+JArrayClass.hpp>
-#include <Biometrics/private/JSecurityLevel.hpp>
-#include <Biometrics/private/JAuthenticateResult.hpp>
+#include <NitroBiometrics/private/JSecurityLevel.hpp>
+#include <NitroBiometrics/private/JAuthenticateResult.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Biometrics/private/JAuthenticateOptions.hpp>
+#include <NitroBiometrics/private/JAuthenticateOptions.hpp>
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 
-namespace margelo::nitro::app::biometrics {
+namespace margelo::nitro::nitroui::biometrics {
 
   JHybridBiometricsSpec::~JHybridBiometricsSpec() = default;
 
@@ -109,4 +109,4 @@ namespace margelo::nitro::app::biometrics {
     __method(_javaPart, CxxPart::getClass());
   }
 
-} // namespace margelo::nitro::app::biometrics
+} // namespace margelo::nitro::nitroui::biometrics

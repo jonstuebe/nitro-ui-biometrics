@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/AuthenticationType-Swift.hpp>
-#include <Biometrics/private/Biometrics-Swift-Cxx-Umbrella.hpp>
+#include <NitroBiometrics/private/AuthenticationType-Swift.hpp>
+#include <NitroBiometrics/private/NitroBiometrics-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,18 +14,18 @@
 
 namespace margelo::nitro {
 
-  ::Biometrics::AuthenticationType JSIConverter<::Biometrics::AuthenticationType>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroBiometrics::AuthenticationType JSIConverter<::NitroBiometrics::AuthenticationType>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("fingerprint"): return ::Biometrics::AuthenticationType::fromRawValue(0);
-      case hashString("facialRecognition"): return ::Biometrics::AuthenticationType::fromRawValue(1);
-      case hashString("iris"): return ::Biometrics::AuthenticationType::fromRawValue(2);
+      case hashString("fingerprint"): return ::NitroBiometrics::AuthenticationType::fromRawValue(0);
+      case hashString("facialRecognition"): return ::NitroBiometrics::AuthenticationType::fromRawValue(1);
+      case hashString("iris"): return ::NitroBiometrics::AuthenticationType::fromRawValue(2);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum AuthenticationType - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Biometrics::AuthenticationType>::toJSI(jsi::Runtime& runtime, const ::Biometrics::AuthenticationType& value) {
+  jsi::Value JSIConverter<::NitroBiometrics::AuthenticationType>::toJSI(jsi::Runtime& runtime, const ::NitroBiometrics::AuthenticationType& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"fingerprint">(runtime);
       case 1: return createJSIString<"facialRecognition">(runtime);
@@ -35,7 +35,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Biometrics::AuthenticationType>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroBiometrics::AuthenticationType>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

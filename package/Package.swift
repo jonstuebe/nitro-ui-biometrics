@@ -3,7 +3,7 @@
 import Foundation
 import PackageDescription
 
-let name = "Biometrics"
+let name = "NitroBiometrics"
 let generated = "nitrogen/generated"
 let nitroDependencies: [Target.Dependency] = [
   .product(name: "NitroModules", package: "nitro-core")
@@ -14,7 +14,7 @@ let cxxSettings: [CXXSetting] = [
   .disableWarning("nullability-extension"),
 ]
 let swiftSources = ["ios", "\(generated)/apple/swift"]
-let bridgeSources = ["c++", "Biometrics-Swift-Cxx-Bridge.cpp", "BiometricsAutolinking.cpp"]
+let bridgeSources = ["c++", "NitroBiometrics-Swift-Cxx-Bridge.cpp", "NitroBiometricsAutolinking.cpp"]
 // Handwritten C++ in cpp/ is shared with Android and compiles with the generated shared C++.
 let userCxxSources = ["cpp"].filter(exists)
 let cxxSources = ["\(generated)/shared/c++"] + userCxxSources

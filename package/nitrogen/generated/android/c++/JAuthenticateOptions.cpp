@@ -5,40 +5,40 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/JAuthenticateOptions.hpp>
+#include <NitroBiometrics/private/JAuthenticateOptions.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Biometrics/private/JBiometricsSecurityLevel.hpp>
+#include <NitroBiometrics/private/JBiometricsSecurityLevel.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/JSIHelpers.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::biometrics::JAuthenticateOptions> JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticateOptions>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticateOptions> JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticateOptions>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::biometrics::JAuthenticateOptions::create(JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"))), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"))), JSIConverter<jni::local_ref<JOptional<margelo::nitro::app::biometrics::JBiometricsSecurityLevel>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"))), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation"))));
+    return margelo::nitro::nitroui::biometrics::JAuthenticateOptions::create(JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"))), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"))), JSIConverter<jni::local_ref<JOptional<margelo::nitro::nitroui::biometrics::JBiometricsSecurityLevel>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"))), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticateOptions>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::biometrics::JAuthenticateOptions> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticateOptions>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::biometrics::JAuthenticateOptions> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::toJSI(runtime, value->getPromptMessage()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::toJSI(runtime, value->getCancelLabel()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::toJSI(runtime, value->getDisableDeviceFallback()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::toJSI(runtime, value->getFallbackLabel()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"), JSIConverter<jni::local_ref<JOptional<margelo::nitro::app::biometrics::JBiometricsSecurityLevel>>>::toJSI(runtime, value->getBiometricsSecurityLevel()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"), JSIConverter<jni::local_ref<JOptional<margelo::nitro::nitroui::biometrics::JBiometricsSecurityLevel>>>::toJSI(runtime, value->getBiometricsSecurityLevel()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation"), JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::toJSI(runtime, value->getRequireConfirmation()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticateOptions>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticateOptions>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"))) && JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"))) && JSIConverter<jni::local_ref<JOptional<margelo::nitro::app::biometrics::JBiometricsSecurityLevel>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"))) && JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation")));
+    return JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "promptMessage"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "cancelLabel"))) && JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "disableDeviceFallback"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fallbackLabel"))) && JSIConverter<jni::local_ref<JOptional<margelo::nitro::nitroui::biometrics::JBiometricsSecurityLevel>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "biometricsSecurityLevel"))) && JSIConverter<jni::local_ref<JOptional<jni::JBoolean>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "requireConfirmation")));
   }
 
 } // namespace margelo::nitro

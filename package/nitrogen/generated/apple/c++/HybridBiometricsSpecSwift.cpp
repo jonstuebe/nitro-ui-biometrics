@@ -5,12 +5,12 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/HybridBiometricsSpecSwift.hpp>
+#include <NitroBiometrics/private/HybridBiometricsSpecSwift.hpp>
 #include <NitroModules/SwiftConverter.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <optional>
 
-namespace margelo::nitro::app::biometrics {
+namespace margelo::nitro::nitroui::biometrics {
 
   std::string HybridBiometricsSpecSwift::toString() {
     return SwiftConverter<std::string, swift::String>::fromSwift(_swiftPart.toString());
@@ -36,8 +36,8 @@ namespace margelo::nitro::app::biometrics {
     return std::move(__result.value());
   }
 
-  swift::Array<::Biometrics::AuthenticationType> HybridBiometricsSpecSwift::supportedAuthenticationTypes() {
-    auto __result = receiveSwiftResult<swift::Array<::Biometrics::AuthenticationType>>([&](const void* __onResult) {
+  swift::Array<::NitroBiometrics::AuthenticationType> HybridBiometricsSpecSwift::supportedAuthenticationTypes() {
+    auto __result = receiveSwiftResult<swift::Array<::NitroBiometrics::AuthenticationType>>([&](const void* __onResult) {
       return _swiftPart.supportedAuthenticationTypes(__onResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -46,8 +46,8 @@ namespace margelo::nitro::app::biometrics {
     return std::move(__result.value());
   }
 
-  ::Biometrics::SecurityLevel HybridBiometricsSpecSwift::getEnrolledLevel() {
-    auto __result = receiveSwiftResult<::Biometrics::SecurityLevel>([&](const void* __onResult) {
+  ::NitroBiometrics::SecurityLevel HybridBiometricsSpecSwift::getEnrolledLevel() {
+    auto __result = receiveSwiftResult<::NitroBiometrics::SecurityLevel>([&](const void* __onResult) {
       return _swiftPart.getEnrolledLevel(__onResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -56,8 +56,8 @@ namespace margelo::nitro::app::biometrics {
     return std::move(__result.value());
   }
 
-  Promise<::Biometrics::AuthenticateResult> HybridBiometricsSpecSwift::authenticate(const ::Biometrics::AuthenticateOptions& options) {
-    auto __result = withCxxResult<Promise<::Biometrics::AuthenticateResult>>([&](void* __outResult) {
+  Promise<::NitroBiometrics::AuthenticateResult> HybridBiometricsSpecSwift::authenticate(const ::NitroBiometrics::AuthenticateOptions& options) {
+    auto __result = withCxxResult<Promise<::NitroBiometrics::AuthenticateResult>>([&](void* __outResult) {
       return _swiftPart.authenticate(options, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -75,12 +75,12 @@ namespace margelo::nitro::app::biometrics {
 
   // Constructor
 
-  ::Biometrics::HybridBiometricsSpec_cxx HybridBiometricsSpecSwift::constructor() {
-    auto __result = ::Biometrics::HybridBiometricsSpec_cxx::constructor();
+  ::NitroBiometrics::HybridBiometricsSpec_cxx HybridBiometricsSpecSwift::constructor() {
+    auto __result = ::NitroBiometrics::HybridBiometricsSpec_cxx::constructor();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
-    return ::Biometrics::HybridBiometricsSpec_cxx::fromUnsafe(__result.value());
+    return ::NitroBiometrics::HybridBiometricsSpec_cxx::fromUnsafe(__result.value());
   }
 
   const std::shared_ptr<const HybridClass>& HybridBiometricsSpecSwift::Class::get() {
@@ -96,4 +96,4 @@ namespace margelo::nitro::app::biometrics {
     return hybridClass;
   }
 
-} // namespace margelo::nitro::app::biometrics
+} // namespace margelo::nitro::nitroui::biometrics

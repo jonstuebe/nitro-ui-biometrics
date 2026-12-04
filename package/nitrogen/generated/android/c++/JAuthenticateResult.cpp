@@ -5,10 +5,10 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/JAuthenticateResult.hpp>
+#include <NitroBiometrics/private/JAuthenticateResult.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Biometrics/private/JAuthenticationError.hpp>
+#include <NitroBiometrics/private/JAuthenticationError.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
@@ -18,24 +18,24 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::biometrics::JAuthenticateResult> JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticateResult>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticateResult> JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticateResult>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::biometrics::JAuthenticateResult::create(JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "success"))), JSIConverter<jni::local_ref<JOptional<margelo::nitro::app::biometrics::JAuthenticationError>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "error"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))));
+    return margelo::nitro::nitroui::biometrics::JAuthenticateResult::create(JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "success"))), JSIConverter<jni::local_ref<JOptional<margelo::nitro::nitroui::biometrics::JAuthenticationError>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "error"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticateResult>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::biometrics::JAuthenticateResult> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticateResult>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::biometrics::JAuthenticateResult> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "success"), JSIConverter<jboolean>::toJSI(runtime, value->getSuccess()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "error"), JSIConverter<jni::local_ref<JOptional<margelo::nitro::app::biometrics::JAuthenticationError>>>::toJSI(runtime, value->getError()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "error"), JSIConverter<jni::local_ref<JOptional<margelo::nitro::nitroui::biometrics::JAuthenticationError>>>::toJSI(runtime, value->getError()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "message"), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::toJSI(runtime, value->getMessage()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticateResult>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticateResult>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jboolean>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "success"))) && JSIConverter<jni::local_ref<JOptional<margelo::nitro::app::biometrics::JAuthenticationError>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "error"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message")));
+    return JSIConverter<jboolean>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "success"))) && JSIConverter<jni::local_ref<JOptional<margelo::nitro::nitroui::biometrics::JAuthenticationError>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "error"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message")));
   }
 
 } // namespace margelo::nitro

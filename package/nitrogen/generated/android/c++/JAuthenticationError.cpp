@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/JAuthenticationError.hpp>
+#include <NitroBiometrics/private/JAuthenticationError.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::biometrics::JAuthenticationError> JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticationError>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::biometrics::JAuthenticationError::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticationError> JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticationError>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::biometrics::JAuthenticationError::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::app::biometrics::JAuthenticationError> JSIConverter<jni::alias_ref<margelo::nitro::app::biometrics::JAuthenticationError>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::biometrics::JAuthenticationError::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::nitroui::biometrics::JAuthenticationError> JSIConverter<jni::alias_ref<margelo::nitro::nitroui::biometrics::JAuthenticationError>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::biometrics::JAuthenticationError::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticationError>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticationError>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("userCancel"): return 0;
@@ -42,7 +42,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticationError>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::biometrics::JAuthenticationError> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticationError>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::biometrics::JAuthenticationError> value) {
     switch (value->value()) {
       case 0: return createJSIString<"userCancel">(runtime);
       case 1: return createJSIString<"systemCancel">(runtime);
@@ -63,7 +63,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::biometrics::JAuthenticationError>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::biometrics::JAuthenticationError>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

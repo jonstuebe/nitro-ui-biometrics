@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Biometrics/private/SecurityLevel-Swift.hpp>
-#include <Biometrics/private/Biometrics-Swift-Cxx-Umbrella.hpp>
+#include <NitroBiometrics/private/SecurityLevel-Swift.hpp>
+#include <NitroBiometrics/private/NitroBiometrics-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,19 +14,19 @@
 
 namespace margelo::nitro {
 
-  ::Biometrics::SecurityLevel JSIConverter<::Biometrics::SecurityLevel>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroBiometrics::SecurityLevel JSIConverter<::NitroBiometrics::SecurityLevel>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("none"): return ::Biometrics::SecurityLevel::fromRawValue(0);
-      case hashString("secret"): return ::Biometrics::SecurityLevel::fromRawValue(1);
-      case hashString("biometricWeak"): return ::Biometrics::SecurityLevel::fromRawValue(2);
-      case hashString("biometricStrong"): return ::Biometrics::SecurityLevel::fromRawValue(3);
+      case hashString("none"): return ::NitroBiometrics::SecurityLevel::fromRawValue(0);
+      case hashString("secret"): return ::NitroBiometrics::SecurityLevel::fromRawValue(1);
+      case hashString("biometricWeak"): return ::NitroBiometrics::SecurityLevel::fromRawValue(2);
+      case hashString("biometricStrong"): return ::NitroBiometrics::SecurityLevel::fromRawValue(3);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum SecurityLevel - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Biometrics::SecurityLevel>::toJSI(jsi::Runtime& runtime, const ::Biometrics::SecurityLevel& value) {
+  jsi::Value JSIConverter<::NitroBiometrics::SecurityLevel>::toJSI(jsi::Runtime& runtime, const ::NitroBiometrics::SecurityLevel& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"none">(runtime);
       case 1: return createJSIString<"secret">(runtime);
@@ -37,7 +37,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Biometrics::SecurityLevel>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroBiometrics::SecurityLevel>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {
