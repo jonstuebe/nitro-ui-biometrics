@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "Biometrics": {
+      "android": {
+        "implementation": {
+          "className": "HybridBiometrics"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridBiometrics"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

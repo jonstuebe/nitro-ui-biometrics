@@ -1,0 +1,15 @@
+node_modules/
+.nitro/
+.build/
+.swiftpm/
+build/
+DerivedData/
+Pods/
+.gradle/
+.cxx/
+.kotlin/
+local.properties
+*.xcuserstate
+xcuserdata/
+*.tgz
+.DS_Store
