@@ -10,6 +10,7 @@ It uses `LocalAuthentication` (`LAContext`) on iOS and androidx `BiometricPrompt
 | --- | --- | --- |
 | iOS | 16.0 | `LAContext` (Face ID, Touch ID, Optic ID, device passcode) |
 | Android | API 26 (8.0) | `androidx.biometric:biometric` 1.1.0 (`BiometricPrompt`, `BiometricManager`) |
+| macOS | 13.0 | `LAContext` (Touch ID, login password) |
 
 Requires `nitro-core` and `nitro-ui-renderer` (NitroUI 0.3 or newer).
 

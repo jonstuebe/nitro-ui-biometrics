@@ -31,7 +31,7 @@ final class HybridBiometrics: HybridBiometricsSpec {
     if type == .touchID { return [.fingerprint] }
     if type == .faceID { return [.facialrecognition] }
     // Optic ID (Vision Pro) reads the iris.
-    if #available(iOS 17.0, *), type == .opticID { return [.iris] }
+    if #available(iOS 17.0, macOS 14.0, *), type == .opticID { return [.iris] }
     return []
   }
 
