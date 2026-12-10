@@ -1,8 +1,8 @@
 # nitro-ui-biometrics
 
-Biometric authentication for NitroUI apps on iOS and Android: Face ID, Touch ID, fingerprint and the device passcode.
+Biometric authentication for NitroUI apps on iOS, Android and macOS: Face ID, Touch ID, fingerprint and the device passcode.
 
-It uses `LocalAuthentication` (`LAContext`) on iOS and androidx `BiometricPrompt` on Android, with an API modeled on `expo-local-authentication`.
+It uses `LocalAuthentication` (`LAContext`) on iOS and macOS and androidx `BiometricPrompt` on Android, with an API modeled on `expo-local-authentication`.
 
 ## Platforms
 
@@ -10,6 +10,7 @@ It uses `LocalAuthentication` (`LAContext`) on iOS and androidx `BiometricPrompt
 | --- | --- | --- |
 | iOS | 16.0 | `LAContext` (Face ID, Touch ID, Optic ID, device passcode) |
 | Android | API 26 (8.0) | `androidx.biometric:biometric` 1.1.0 (`BiometricPrompt`, `BiometricManager`) |
+| macOS | 13.0 | `LAContext` (Touch ID, login password) |
 
 Requires `nitro-core` and `nitro-ui-renderer` (NitroUI 0.3 or newer).
 

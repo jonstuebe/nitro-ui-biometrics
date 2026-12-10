@@ -14,8 +14,9 @@ final class HybridBiometrics: HybridBiometricsSpec {
     let context = LAContext()
     var error: NSError?
     // Not enrolled or locked out still means the hardware is there.
-    return context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)
-      || error?.code != LAError.biometryNotAvailable.rawValue
+    if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) { return true }
+    guard let code = error.flatMap({ LAError.Code(rawValue: $0.code) }) else { return true }
+    return !Self.noHardware(code)
   }
 
   func isEnrolled() throws -> Bool {
@@ -31,7 +32,7 @@ final class HybridBiometrics: HybridBiometricsSpec {
     if type == .touchID { return [.fingerprint] }
     if type == .faceID { return [.facialrecognition] }
     // Optic ID (Vision Pro) reads the iris.
-    if #available(iOS 17.0, *), type == .opticID { return [.iris] }
+    if #available(iOS 17.0, macOS 14.0, *), type == .opticID { return [.iris] }
     return []
   }
 
@@ -95,8 +96,22 @@ final class HybridBiometrics: HybridBiometricsSpec {
   }
 
   private static func code(_ error: NSError?) -> AuthenticationError {
-    guard let error, error.domain == LAErrorDomain else { return .unknown }
-    switch LAError.Code(rawValue: error.code) {
+    guard let error, error.domain == LAErrorDomain, let code = LAError.Code(rawValue: error.code) else { return .unknown }
+    return Self.code(for: code)
+  }
+
+  /// A Mac without built-in Touch ID reports a missing or unplugged
+  /// Magic Keyboard with Touch ID instead of `biometryNotAvailable`.
+  private static func noHardware(_ code: LAError.Code) -> Bool {
+    #if os(macOS)
+      if code == .biometryNotPaired || code == .biometryDisconnected { return true }
+    #endif
+    return code == .biometryNotAvailable
+  }
+
+  private static func code(for code: LAError.Code) -> AuthenticationError {
+    if noHardware(code) { return .notavailable }
+    switch code {
     case .userCancel: return .usercancel
     case .systemCancel: return .systemcancel
     case .appCancel: return .appcancel
